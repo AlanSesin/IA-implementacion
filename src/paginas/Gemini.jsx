@@ -124,12 +124,12 @@ export function Gemini() {
                     </svg>
                   </div>
                   <div>
-                    <h2>Gemini Pro</h2>
+                    <h2>Gemini 3.5 Flash</h2>
                     <p><span className="status-indicator" aria-hidden="true"></span>En línea</p>
                   </div>
                 </div>
                 <div className="chat-header-right">
-                  <span className="chat-header-tag">model.gemini-pro</span>
+                  <span className="chat-header-tag">model.gemini-3.5-flash</span>
                   <button className="clear-btn" onClick={handleClear} title="Nueva conversación" aria-label="Nueva conversación">
                     <svg viewBox="0 0 24 24" width="16" height="16">
                       <path fill="currentColor" d="M19 13H5v-2h14v2z" />
