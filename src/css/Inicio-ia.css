@@ -71,6 +71,12 @@
   background: rgba(236, 238, 243, 0.06);
 }
 
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 @media (max-width: 640px) {
   .nav-links { display: none; }
 }

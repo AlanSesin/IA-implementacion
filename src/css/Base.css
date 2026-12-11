@@ -49,8 +49,13 @@
   align-items: center;
   gap: 6px;
   list-style: none;
-  margin: 0;
+  margin: 0 0 0 auto;
   padding: 0;
+}
+
+.main-header .lang-toggle {
+  margin-left: 10px;
+  flex-shrink: 0;
 }
 
 .nav-item {
@@ -115,6 +120,7 @@
 @media (max-width: 720px) {
   .nav-toggle {
     display: flex;
+    margin-left: auto;
   }
 
   .nav-menu {
@@ -125,6 +131,7 @@
     flex-direction: column;
     align-items: stretch;
     gap: 2px;
+    margin-left: 0;
     padding: 10px 16px 16px;
     background: #fff;
     border-bottom: 1px solid rgba(0, 0, 0, 0.06);

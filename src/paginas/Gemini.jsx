@@ -3,19 +3,11 @@ import '../css/Gemini-ia.css';
 import { sendMessageToAI } from './AIConnection.js';
 import { Base } from './Base.jsx';
 import { marked } from 'marked';
-
-const SUGGESTED_PROMPTS = [
-  { icon: '💡', label: 'Explícame un concepto', text: 'Explícame cómo funciona la recursividad con un ejemplo sencillo', accent: '#6C7BFF' },
-  { icon: '✍️', label: 'Ayúdame a escribir', text: 'Ayúdame a redactar un correo profesional para pedir una reunión', accent: '#FF6B5E' },
-  { icon: '🧩', label: 'Resuelve un problema', text: '¿Cómo puedo optimizar este algoritmo de búsqueda?', accent: '#FFB84D' },
-  { icon: '🚀', label: 'Genera ideas', text: 'Dame 5 ideas creativas para un proyecto personal de programación', accent: '#4DD4B0' },
-];
-
-function formatTime(date) {
-  return date.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
-}
+import { useLang } from '../context/LanguageContext';
 
 export function Gemini() {
+  const { lang, t } = useLang();
+  const SUGGESTED_PROMPTS = t('gemini.suggestions');
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -53,7 +45,7 @@ export function Gemini() {
     } catch (error) {
       setMessages(prev => [...prev, {
         sender: 'ai',
-        text: 'Lo siento, hubo un error en la conexión. Por favor, intenta de nuevo.',
+        text: t('gemini.errorMsg'),
         time: new Date()
       }]);
     } finally {
@@ -79,6 +71,8 @@ export function Gemini() {
   const handleClear = () => setMessages([]);
 
   const isEmpty = messages.length === 0;
+  const timeLocale = lang === 'es' ? 'es-ES' : 'en-US';
+  const formatTime = (date) => date.toLocaleTimeString(timeLocale, { hour: '2-digit', minute: '2-digit' });
 
   return (
     <div className="gemini-layout">
@@ -94,8 +88,8 @@ export function Gemini() {
                   <path d="M12 2l2.4 7.2L21.6 12l-7.2 2.4L12 21.6l-2.4-7.2L2.4 12l7.2-2.4L12 2z" fill="currentColor" />
                 </svg>
               </div>
-              <h1>¿En qué puedo ayudarte hoy?</h1>
-              <p>Pregúntame lo que necesites: código, ideas, textos o análisis.</p>
+              <h1>{t('gemini.welcomeTitle')}</h1>
+              <p>{t('gemini.welcomeSub')}</p>
 
               <div className="welcome-suggestions">
                 {SUGGESTED_PROMPTS.map((p, i) => (
@@ -125,12 +119,12 @@ export function Gemini() {
                   </div>
                   <div>
                     <h2>Gemini 3.5 Flash</h2>
-                    <p><span className="status-indicator" aria-hidden="true"></span>En línea</p>
+                    <p><span className="status-indicator" aria-hidden="true"></span>{t('gemini.online')}</p>
                   </div>
                 </div>
                 <div className="chat-header-right">
                   <span className="chat-header-tag">model.gemini-3.5-flash</span>
-                  <button className="clear-btn" onClick={handleClear} title="Nueva conversación" aria-label="Nueva conversación">
+                  <button className="clear-btn" onClick={handleClear} title={t('gemini.newChat')} aria-label={t('gemini.newChat')}>
                     <svg viewBox="0 0 24 24" width="16" height="16">
                       <path fill="currentColor" d="M19 13H5v-2h14v2z" />
                     </svg>
@@ -146,13 +140,13 @@ export function Gemini() {
                     </div>
                     <div className="bubble-content">
                       <div className="bubble-meta">
-                        <span className="bubble-role">{msg.sender === 'ai' ? 'Gemini' : 'Tú'}</span>
+                        <span className="bubble-role">{msg.sender === 'ai' ? 'Gemini' : t('gemini.you')}</span>
                         <span className="bubble-time">{formatTime(msg.time)}</span>
                       </div>
                       <div className="bubble" dangerouslySetInnerHTML={{ __html: msg.text }} />
                       {msg.sender === 'ai' && (
                         <button className="copy-btn" onClick={() => handleCopy(msg.text, idx)}>
-                          {copiedIdx === idx ? '✓ Copiado' : 'Copiar'}
+                          {copiedIdx === idx ? t('gemini.copied') : t('gemini.copy')}
                         </button>
                       )}
                     </div>
@@ -180,18 +174,18 @@ export function Gemini() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Pregunta algo... (Shift + Enter para nueva línea)"
+                placeholder={t('gemini.inputPlaceholder')}
                 disabled={isTyping}
-                aria-label="Escribe tu mensaje"
+                aria-label={t('gemini.inputAria')}
                 rows={1}
               />
-              <button onClick={() => handleSend()} disabled={isTyping || !input.trim()} aria-label="Enviar mensaje">
+              <button onClick={() => handleSend()} disabled={isTyping || !input.trim()} aria-label={t('gemini.sendAria')}>
                 <svg viewBox="0 0 24 24" width="18" height="18">
                   <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
                 </svg>
               </button>
             </div>
-            <p className="input-disclaimer">Gemini puede cometer errores. Verifica la información importante.</p>
+            <p className="input-disclaimer">{t('gemini.disclaimer')}</p>
           </footer>
         </div>
       </main>

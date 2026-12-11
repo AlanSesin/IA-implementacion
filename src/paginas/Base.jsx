@@ -1,16 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import '../css/Base.css';
-
-const NAV_LINKS = [
-  { to: '/', label: 'Inicio', end: true },
-  { to: '/Gemini', label: 'Gemini', badge: 'IA' },
-  // { to: '/Google', label: 'DialogFlow' },
-];
+import { useLang } from '../context/LanguageContext';
+import { LangToggle } from '../i18n/LangToggle';
 
 export function Base() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const { t } = useLang();
+
+  const NAV_LINKS = [
+    { to: '/', label: t('nav.home'), end: true },
+    { to: '/Gemini', label: 'Gemini', badge: 'IA' },
+    // { to: '/Google', label: 'DialogFlow' },
+  ];
 
   useEffect(() => {
     setMenuOpen(false);
@@ -40,7 +43,7 @@ export function Base() {
         <button
           className={`nav-toggle ${menuOpen ? 'open' : ''}`}
           onClick={() => setMenuOpen(prev => !prev)}
-          aria-label="Abrir menú de navegación"
+          aria-label={t('nav.menuAria')}
           aria-expanded={menuOpen}
         >
           <span></span>
@@ -62,6 +65,8 @@ export function Base() {
             </li>
           ))}
         </ul>
+
+        <LangToggle />
       </nav>
     </header>
   );

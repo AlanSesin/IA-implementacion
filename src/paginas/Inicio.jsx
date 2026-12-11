@@ -1,73 +1,31 @@
 import React from 'react';
 import '../css/Inicio-ia.css';
 import gemini from '../images/gemini.jpg';
-
-const USE_CASES = [
-  {
-    accent: '#6C7BFF',
-    icon: '🧠',
-    title: 'Asistencia técnica',
-    text: 'Depuración de código, explicación de errores y sugerencias de arquitectura en tiempo real.',
-  },
-  {
-    accent: '#FF6B5E',
-    icon: '🖼️',
-    title: 'Análisis visual',
-    text: 'Interpretación de imágenes, diagramas y capturas de pantalla para generar contexto útil.',
-  },
-  {
-    accent: '#FFB84D',
-    icon: '📄',
-    title: 'Procesamiento de documentos',
-    text: 'Resumen y extracción de información clave desde textos extensos o técnicos.',
-  },
-  {
-    accent: '#4DD4B0',
-    icon: '⚡',
-    title: 'Automatización',
-    text: 'Generación de flujos y respuestas estructuradas para integrarse en aplicaciones reales.',
-  },
-];
-
-const STEPS = [
-  { num: '01', title: 'Abre el chat', text: 'Accede a la demo interactiva desde el botón "probar demo".' },
-  { num: '02', title: 'Escribe tu consulta', text: 'Pregunta lo que necesites: código, texto, ideas o análisis.' },
-  { num: '03', title: 'Recibe la respuesta', text: 'Gemini procesa tu mensaje y responde con formato enriquecido.' },
-];
-
-const STATS = [
-  { value: '1M+', label: 'tokens de contexto' },
-  { value: '<2s', label: 'tiempo de respuesta promedio' },
-  { value: 'Multimodal', label: 'texto, imagen y código' },
-];
-
-const FAQS = [
-  {
-    q: '¿Qué es Gemini?',
-    a: 'Es la familia de modelos de lenguaje multimodales desarrollada por Google, capaz de razonar sobre texto, imágenes, audio y código.',
-  },
-  {
-    q: '¿Necesito una cuenta para probar la demo?',
-    a: 'No, la demo de este sitio está lista para usarse directamente desde el navegador.',
-  },
-  {
-    q: '¿Mis mensajes se almacenan?',
-    a: 'Este proyecto es una implementación de demostración; no se guarda historial persistente entre sesiones.',
-  },
-];
+import { useLang } from '../context/LanguageContext';
+import { LangToggle } from '../i18n/LangToggle';
 
 export function Inicio() {
+  const { t } = useLang();
+  const stats = t('home.stats');
+  const useCases = t('home.useCases');
+  const caps = t('home.caps');
+  const steps = t('home.steps');
+  const faqs = t('home.faqs');
+
   return (
     <div className="dark-theme">
       <nav className="navbar">
         <div className="container nav-container">
           <div className="nav-logo">AI<span>·Implementación</span></div>
-          <ul className="nav-links">
-            <li><a href="#intro">Inicio</a></li>
-            <li><a href="#model">Gemini</a></li>
-            <li><a href="#capabilities">Capacidades</a></li>
-            <li><a href="#faq">FAQ</a></li>
-          </ul>
+          <div className="nav-right">
+            <ul className="nav-links">
+              <li><a href="#intro">{t('nav.home')}</a></li>
+              <li><a href="#model">Gemini</a></li>
+              <li><a href="#capabilities">{t('nav.capabilities')}</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <LangToggle />
+          </div>
         </div>
       </nav>
 
@@ -76,17 +34,16 @@ export function Inicio() {
         <section id="intro" className="hero-section">
           <div className="container hero-container">
             <div className="hero-content">
-              <span className="badge">Gemini API · Implementación</span>
-              <h1>Una señal.<br />Tres formas de razonar.</h1>
+              <span className="badge">{t('home.badge')}</span>
+              <h1>{t('home.heroTitleA')}<br />{t('home.heroTitleB')}</h1>
               <p className="hero-subtext">
-                Explorando la integración de modelos de lenguaje multimodales de última
-                generación en el desarrollo web moderno.
+                {t('home.heroSubtext')}
               </p>
               <div className="hero-actions">
                 <a href="/Gemini" className="btn-primary">
-                  <span className="prompt-mark">$</span> probar demo
+                  <span className="prompt-mark">$</span> {t('common.tryDemo')}
                 </a>
-                <a href="#capabilities" className="btn-ghost">ver capacidades</a>
+                <a href="#capabilities" className="btn-ghost">{t('common.viewCapabilities')}</a>
               </div>
             </div>
 
@@ -121,22 +78,22 @@ export function Inicio() {
 
                 <g className="beam-label label-1">
                   <circle cx="820" cy="55" r="4" fill="#6C7BFF" />
-                  <text x="835" y="60">Razonamiento</text>
+                  <text x="835" y="60">{t('home.beam1')}</text>
                 </g>
                 <g className="beam-label label-2">
                   <circle cx="820" cy="160" r="4" fill="#FF6B5E" />
-                  <text x="835" y="165">Multimodalidad</text>
+                  <text x="835" y="165">{t('home.beam2')}</text>
                 </g>
                 <g className="beam-label label-3">
                   <circle cx="820" cy="265" r="4" fill="#FFB84D" />
-                  <text x="835" y="270">Tiempo real</text>
+                  <text x="835" y="270">{t('home.beam3')}</text>
                 </g>
               </svg>
             </div>
           </div>
 
           <div className="stats-strip">
-            {STATS.map((s, i) => (
+            {stats.map((s, i) => (
               <div className="stat-item" key={i}>
                 <span className="stat-value">{s.value}</span>
                 <span className="stat-label">{s.label}</span>
@@ -156,16 +113,15 @@ export function Inicio() {
                 <span className="model-tag">model.gemini</span>
               </div>
               <div className="model-info">
-                <span className="eyebrow">§01 — Modelo</span>
-                <h2 className="section-title">Google Gemini</h2>
+                <span className="eyebrow">{t('home.modelEyebrow')}</span>
+                <h2 className="section-title">{t('home.modelTitle')}</h2>
                 <p>
-                  Nativamente <strong>multimodal</strong>. Diseñado para razonar de forma
-                  compleja a través de texto, imágenes, video y código simultáneamente,
-                  dentro de un mismo flujo de trabajo.
+                  {t('home.modelTextPre')} <strong>{t('home.modelTextStrong')}</strong>
+                  {t('home.modelTextPost')}
                 </p>
                 <div className="button-group">
                   <a href="/Gemini" className="btn-primary">
-                    <span className="prompt-mark">$</span> probar demo
+                    <span className="prompt-mark">$</span> {t('common.tryDemo')}
                   </a>
                 </div>
               </div>
@@ -176,11 +132,11 @@ export function Inicio() {
         {/* Casos de uso */}
         <section id="use-cases" className="usecases-section">
           <div className="container">
-            <span className="eyebrow center">§02 — Aplicaciones</span>
-            <h2 className="center-title">¿Para qué se usa?</h2>
+            <span className="eyebrow center">{t('home.useCasesEyebrow')}</span>
+            <h2 className="center-title">{t('home.useCasesTitle')}</h2>
             <div className="usecases-grid">
-              {USE_CASES.map((u, i) => (
-                <div className="usecase-card" style={{ '--accent': u.accent }} key={i}>
+              {useCases.map((u, i) => (
+                <div className="usecase-card" style={{ '--accent': ['#6C7BFF', '#FF6B5E', '#FFB84D', '#4DD4B0'][i] }} key={i}>
                   <span className="usecase-icon">{u.icon}</span>
                   <h3>{u.title}</h3>
                   <p>{u.text}</p>
@@ -193,29 +149,16 @@ export function Inicio() {
         {/* Capacidades */}
         <section id="capabilities" className="details-section">
           <div className="container">
-            <span className="eyebrow center">§03 — Especificaciones</span>
-            <h2 className="center-title">Potencial tecnológico</h2>
+            <span className="eyebrow center">{t('home.capsEyebrow')}</span>
+            <h2 className="center-title">{t('home.capsTitle')}</h2>
             <div className="details-grid">
-              <div className="feature-card" style={{ '--accent': '#6C7BFF' }}>
-                <span className="card-index">01</span>
-                <h3>Razonamiento</h3>
-                <p>Resolución de problemas de lógica y programación de alto nivel con comprensión contextual profunda.</p>
-              </div>
-              <div className="feature-card" style={{ '--accent': '#FF6B5E' }}>
-                <span className="card-index">02</span>
-                <h3>Multimodalidad</h3>
-                <p>Procesamiento fluido de visión, audio y lenguaje en un solo flujo de trabajo adaptativo.</p>
-              </div>
-              <div className="feature-card" style={{ '--accent': '#FFB84D' }}>
-                <span className="card-index">03</span>
-                <h3>Tiempo real</h3>
-                <p>Análisis masivo de datos para generar insights y respuestas precisas de manera instantánea.</p>
-              </div>
-              <div className="feature-card" style={{ '--accent': '#4DD4B0' }}>
-                <span className="card-index">04</span>
-                <h3>Contexto extendido</h3>
-                <p>Ventanas de contexto amplias que permiten mantener conversaciones largas sin perder coherencia.</p>
-              </div>
+              {caps.map((c, i) => (
+                <div className="feature-card" style={{ '--accent': c.accent }} key={i}>
+                  <span className="card-index">0{i + 1}</span>
+                  <h3>{c.title}</h3>
+                  <p>{c.text}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -223,15 +166,15 @@ export function Inicio() {
         {/* Cómo empezar */}
         <section id="how-it-works" className="steps-section">
           <div className="container">
-            <span className="eyebrow center">§04 — Guía rápida</span>
-            <h2 className="center-title">Cómo empezar</h2>
+            <span className="eyebrow center">{t('home.stepsEyebrow')}</span>
+            <h2 className="center-title">{t('home.stepsTitle')}</h2>
             <div className="steps-grid">
-              {STEPS.map((s, i) => (
+              {steps.map((s, i) => (
                 <div className="step-card" key={i}>
                   <span className="step-num">{s.num}</span>
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
-                  {i < STEPS.length - 1 && <span className="step-connector" aria-hidden="true">→</span>}
+                  {i < steps.length - 1 && <span className="step-connector" aria-hidden="true">→</span>}
                 </div>
               ))}
             </div>
@@ -241,10 +184,10 @@ export function Inicio() {
         {/* FAQ */}
         <section id="faq" className="faq-section">
           <div className="container">
-            <span className="eyebrow center">§05 — Preguntas frecuentes</span>
-            <h2 className="center-title">FAQ</h2>
+            <span className="eyebrow center">{t('home.faqEyebrow')}</span>
+            <h2 className="center-title">{t('home.faqTitle')}</h2>
             <div className="faq-list">
-              {FAQS.map((f, i) => (
+              {faqs.map((f, i) => (
                 <details className="faq-item" key={i}>
                   <summary>{f.q}</summary>
                   <p>{f.a}</p>
@@ -257,10 +200,10 @@ export function Inicio() {
         {/* CTA final */}
         <section className="cta-section">
           <div className="container cta-container">
-            <h2>¿Listo para probarlo?</h2>
-            <p>Interactúa con Gemini ahora mismo, sin registros ni configuraciones.</p>
+            <h2>{t('home.ctaTitle')}</h2>
+            <p>{t('home.ctaText')}</p>
             <a href="/Gemini" className="btn-primary">
-              <span className="prompt-mark">$</span> iniciar conversación
+              <span className="prompt-mark">$</span> {t('common.startConversation')}
             </a>
           </div>
         </section>
@@ -270,12 +213,12 @@ export function Inicio() {
         <div className="container footer-container">
           <div className="footer-brand">
             <span className="nav-logo">AI<span>·Implementación</span></span>
-            <p>Explorando IA generativa aplicada al desarrollo web.</p>
+            <p>{t('home.footerTagline')}</p>
           </div>
           <ul className="footer-links">
-            <li><a href="#intro">Inicio</a></li>
+            <li><a href="#intro">{t('nav.home')}</a></li>
             <li><a href="#model">Gemini</a></li>
-            <li><a href="#capabilities">Capacidades</a></li>
+            <li><a href="#capabilities">{t('nav.capabilities')}</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
           <p className="footer-copy">
